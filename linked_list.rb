@@ -8,23 +8,17 @@ class Node
 end
 
 class LinkedList
-  attr_reader :head, :tail
+  attr_reader :head
 
   def initialize
     @head = nil
-    @tail = nil
   end
 
   def append(value)
     if head == nil
       prepend(value)
     else
-      tmp_node = @head
-      while(tmp_node.next_node != nil)
-        tmp_node = tmp_node.next_node
-      end
-      tmp_node.next_node = Node.new(value)
-      @tail = tmp_node.next_node
+      self.tail.next_node = Node.new(value)
     end
   end
 
@@ -41,5 +35,17 @@ class LinkedList
     end
     count += 1
     count
+  end
+
+  def tail
+    if @head != nil
+      tmp_node = @head
+      while(tmp_node.next_node != nil)
+        tmp_node = tmp_node.next_node
+      end
+    else
+      tmp_node = nil
+    end
+    tmp_node
   end
 end
