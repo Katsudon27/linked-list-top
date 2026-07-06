@@ -1,9 +1,9 @@
 class Node
-  attr_accessor @value, @next_node
+  attr_accessor :value, :next_node
 
-  def initialize(value=nil)
+  def initialize(value=nil, next_node=nil)
     @value = value
-    @next_node = nil
+    @next_node = next_node
   end
 end
 
@@ -16,14 +16,30 @@ class LinkedList
   end
 
   def append(value)
-    tmp_node = Node.new(value)
-    @tail.next_node = tmp_node
-    @tail = tmp_node
+    if head == nil
+      prepend(value)
+    else
+      tmp_node = @head
+      while(tmp_node.next_node != nil)
+        tmp_node = tmp_node.next_node
+      end
+      tmp_node.next_node = Node.new(value)
+      @tail = tmp_node.next_node
+    end
   end
 
   def prepend(value)
-    tmp_node = Node.new(value)
-    tmp_node.next_node = @head
-    @head = tmp_node
+    @head = Node.new(value, @head)
+  end
+
+  def size
+    count = 0
+    tmp_node = @head
+    while(tmp_node.next_node != nil)
+      count += 1
+      tmp_node = tmp_node.next_node
+    end
+    count += 1
+    count
   end
 end
