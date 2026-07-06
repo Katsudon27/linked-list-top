@@ -14,4 +14,16 @@ class LinkedList
     @head = nil
     @tail = nil
   end
+
+  def append(value)
+    tmp_node = Node.new(value)
+    @tail.next_node = tmp_node
+    @tail = tmp_node
+  end
+
+  def prepend(value)
+    tmp_node = Node.new(value)
+    tmp_node.next_node = @head
+    @head = tmp_node
+  end
 end
