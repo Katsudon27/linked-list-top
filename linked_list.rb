@@ -76,7 +76,7 @@ class LinkedList
   def contains?(value)
     if @head != nil
       tmp_node = @head
-      while(tmp_node.next_node != nil)
+      while(tmp_node != nil)
         if tmp_node.value == value
           return true
         end
