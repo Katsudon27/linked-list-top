@@ -15,6 +15,7 @@ class LinkedList
   end
 
   def append(value)
+    # Prepends the value if the existing list is empty
     if @head.nil?
       prepend(value)
     else
@@ -121,6 +122,8 @@ class LinkedList
         (index - 1).times do
           tmp_node = tmp_node.next_node
         end
+        # Change the link of the node before the given index to a new node
+        # and assign the original next_node to the new node
         tmp_node.next_node = Node.new(value, tmp_node.next_node)
       end
     end
@@ -138,6 +141,7 @@ class LinkedList
         previous_node = current_node
         current_node = current_node.next_node
       end
+      # Remove the node at the given index by linking its previous node to its next node
       previous_node.next_node = current_node.next_node
     end
   end
