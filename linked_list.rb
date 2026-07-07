@@ -27,13 +27,13 @@ class LinkedList
   end
 
   def size
+    #Iterates through each node and return the total count
     count = 0
     tmp_node = @head
-    while(tmp_node.next_node != nil)
+    while(tmp_node != nil)
       count += 1
       tmp_node = tmp_node.next_node
     end
-    count += 1
     count
   end
 
