@@ -62,4 +62,14 @@ class LinkedList
       nil
     end
   end
+
+  def pop
+    if @head != nil
+      tmp_node = @head
+      @head = @head.next_node
+      tmp_node.value
+    else
+      @head
+    end
+  end
 end
