@@ -118,4 +118,24 @@ class LinkedList
       ""
     end
   end
+
+  def insert_at(index, *values)
+    raise IndexError if index < 0 || index >= self.size
+
+    tmp_node = @head
+    values.each do |value|
+      if index == 0
+        prepend(value)
+        next
+      else
+        tmp_index = index - 1
+        count = 0
+        while count != tmp_index
+          tmp_node = tmp_node.next_node
+          count += 1
+        end
+        tmp_node.next_node = Node.new(value, tmp_node.next_node)
+      end
+    end
+  end
 end
