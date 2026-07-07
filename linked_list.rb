@@ -87,4 +87,21 @@ class LinkedList
       false
     end
   end
+
+  def index(value)
+    if @head != nil
+      tmp_node = @head
+      index = 0
+      while(tmp_node != nil)
+        if tmp_node.value == value
+          return index
+        end
+        tmp_node = tmp_node.next_node
+        index += 1
+      end
+      nil
+    else
+      nil
+    end
+  end
 end
