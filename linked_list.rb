@@ -1,12 +1,14 @@
+# A class that represents a node object in a Linked List
 class Node
   attr_accessor :value, :next_node
 
-  def initialize(value=nil, next_node=nil)
+  def initialize(value = nil, next_node = nil)
     @value = value
     @next_node = next_node
   end
 end
 
+# A class that represents a Linked List object and contains all of the required operations
 class LinkedList
   attr_reader :head
 
@@ -15,10 +17,10 @@ class LinkedList
   end
 
   def append(value)
-    if head == nil
+    if head.nil?
       prepend(value)
     else
-      self.tail.next_node = Node.new(value)
+      tail.next_node = Node.new(value)
     end
   end
 
@@ -27,10 +29,10 @@ class LinkedList
   end
 
   def size
-    #Iterates through each node and return the total count
+    # Iterates through each node and return the total count
     count = 0
     tmp_node = @head
-    while(tmp_node != nil)
+    until tmp_node.nil?
       count += 1
       tmp_node = tmp_node.next_node
     end
@@ -38,101 +40,81 @@ class LinkedList
   end
 
   def tail
-    if @head != nil
+    tmp_node = nil
+    unless @head.nil?
       tmp_node = @head
-      while(tmp_node.next_node != nil)
-        tmp_node = tmp_node.next_node
-      end
-    else
-      tmp_node = nil
+      tmp_node = tmp_node.next_node until tmp_node.next_node.nil?
     end
     tmp_node
   end
 
   def at(index)
-    if index < self.size
-      count = 0
-      tmp_node = @head
-      while count != index
-        tmp_node = tmp_node.next_node
-        count += 1
-      end
-      tmp_node.value
-    else
-      nil
+    return nil if index > size || index.negative?
+
+    tmp_node = @head
+    index.times do
+      tmp_node = tmp_node.next_node
     end
+    tmp_node.value
   end
 
   def pop
-    if @head != nil
-      tmp_node = @head
-      @head = @head.next_node
-      tmp_node.value
-    else
-      @head
-    end
+    return @head if @head.nil?
+
+    tmp_node = @head
+    @head = @head.next_node
+    tmp_node.value
   end
 
   def contains?(value)
-    if @head != nil
-      tmp_node = @head
-      while(tmp_node != nil)
-        if tmp_node.value == value
-          return true
-        end
-        tmp_node = tmp_node.next_node
-      end
-      false
-    else
-      false
+    return false if @head.nil?
+
+    tmp_node = @head
+    until tmp_node.nil?
+      return true if tmp_node.value == value
+
+      tmp_node = tmp_node.next_node
     end
+    false
   end
 
   def index(value)
-    if @head != nil
+    unless @head.nil?
       tmp_node = @head
       index = 0
-      while(tmp_node != nil)
-        if tmp_node.value == value
-          return index
-        end
+      until tmp_node.nil?
+        return index if tmp_node.value == value
+
         tmp_node = tmp_node.next_node
         index += 1
       end
-      nil
-    else
-      nil
     end
+    nil
   end
 
   def to_s
-    if @head != nil
-      tmp_node = @head
-      list_string = ""
-      while(tmp_node != nil)
-        list_string += "( #{tmp_node.value} ) -> "
-        tmp_node = tmp_node.next_node
-      end
-      list_string += "nil"
-    else
-      ""
+    return "" if @head.nil?
+
+    tmp_node = @head
+    list_string = ""
+    until tmp_node.nil?
+      list_string += "( #{tmp_node.value} ) -> "
+      tmp_node = tmp_node.next_node
     end
+
+    "#{list_string} nil"
   end
 
   def insert_at(index, *values)
-    raise IndexError if index < 0 || index >= self.size
+    raise IndexError if index.negative? || index >= size
 
     tmp_node = @head
     values.each do |value|
-      if index == 0
+      if index.zero?
         prepend(value)
-        next
       else
-        tmp_index = index - 1
-        count = 0
-        while count != tmp_index
+        (index - 1).times do
           tmp_node = tmp_node.next_node
-          count += 1
         end
         tmp_node.next_node = Node.new(value, tmp_node.next_node)
       end
@@ -140,18 +122,16 @@ class LinkedList
   end
 
   def remove_at(index)
-    raise IndexError if index < 0 || index >= self.size
+    raise IndexError if index.negative? || index >= size
 
-    if index == 0
+    if index.zero?
       @head = @head.next_node
     else
       previous_node = @head
       current_node = @head.next_node
-      count = 0
-      while count != index - 1
+      (index - 1).times do
         previous_node = current_node
         current_node = current_node.next_node
-        count += 1
       end
       previous_node.next_node = current_node.next_node
     end
