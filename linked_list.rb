@@ -138,4 +138,22 @@ class LinkedList
       end
     end
   end
+
+  def remove_at(index)
+    raise IndexError if index < 0 || index >= self.size
+
+    if index == 0
+      @head = @head.next_node
+    else
+      previous_node = @head
+      current_node = @head.next_node
+      count = 0
+      while count != index - 1
+        previous_node = current_node
+        current_node = current_node.next_node
+        count += 1
+      end
+      previous_node.next_node = current_node.next_node
+    end
+  end
 end
