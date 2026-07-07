@@ -104,4 +104,18 @@ class LinkedList
       nil
     end
   end
+
+  def to_s
+    if @head != nil
+      tmp_node = @head
+      list_string = ""
+      while(tmp_node != nil)
+        list_string += "( #{tmp_node.value} ) -> "
+        tmp_node = tmp_node.next_node
+      end
+      list_string += "nil"
+    else
+      ""
+    end
+  end
 end
