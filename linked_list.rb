@@ -10,17 +10,17 @@ end
 
 # A class that represents a Linked List object and contains all of the required operations
 class LinkedList
-  attr_reader :head
-
   def initialize
     @head = nil
   end
 
   def append(value)
-    if head.nil?
+    if @head.nil?
       prepend(value)
     else
-      tail.next_node = Node.new(value)
+      tmp_node = @head
+      tmp_node = tmp_node.next_node until tmp_node.next_node.nil?
+      tmp_node.next_node = Node.new(value)
     end
   end
 
@@ -39,11 +39,16 @@ class LinkedList
     count
   end
 
+  def head
+    @head&.value
+  end
+
   def tail
     tmp_node = nil
     unless @head.nil?
       tmp_node = @head
       tmp_node = tmp_node.next_node until tmp_node.next_node.nil?
+      return tmp_node.value
     end
     tmp_node
   end
