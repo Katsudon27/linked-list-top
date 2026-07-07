@@ -48,4 +48,18 @@ class LinkedList
     end
     tmp_node
   end
+
+  def at(index)
+    if index < self.size
+      count = 0
+      tmp_node = @head
+      while count != index
+        tmp_node = tmp_node.next_node
+        count += 1
+      end
+      tmp_node.value
+    else
+      nil
+    end
+  end
 end
